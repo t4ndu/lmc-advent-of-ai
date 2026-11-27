@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advent of AI</title>
+<style>
+:root{--bg:#000028;--teal:#00ffcc;--white:#fff;--muted:#a0aec0;--gold:#ffcf56;--card:#0a0f45}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+[hidden]{display:none!important}
+body{background:radial-gradient(ellipse at top,#0b1a5c 0,var(--bg) 60%) fixed var(--bg);color:var(--white);min-height:100vh;padding:2rem 1rem 5rem}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+header,main{position:relative;z-index:1;max-width:1000px;margin:0 auto}
+header{text-align:center;margin-bottom:2rem}
+h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800}
+h1 span{color:var(--teal);font-style:italic}
+.sub{color:var(--muted);margin:.6rem auto 1rem;line-height:1.5;max-width:640px}
+#me{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1rem;border:1px solid rgba(0,255,204,.3);border-radius:999px;padding:.4rem 1.1rem;font-size:.95rem}
+#me b{color:var(--gold)}
+#lang{position:absolute;top:-1.3rem;right:0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));grid-auto-flow:dense;gap:1rem;margin-bottom:3rem}
+.door{position:relative;aspect-ratio:1;border:0;border-radius:14px;background:var(--card) center/cover no-repeat;color:var(--white);cursor:pointer;perspective:700px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.door.big{grid-column:span 2;grid-row:span 2}
+.back{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.4rem}
+.big .back{font-size:8rem}
+.leaf{position:absolute;inset:0;border-radius:14px;border:2px dashed var(--gold);background:linear-gradient(145deg,#c22a3b,#7d1420);display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:left;transition:transform .9s ease-in,opacity .3s .7s}
+.big .leaf{background:linear-gradient(145deg,#d9a520,#8a5a00);border-color:#fff}
+.num{font-size:2.8rem;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.big .num{font-size:6rem}
+.tag{font-size:.95rem;min-height:1.3em}
+.badge{display:none}
+.door.open:hover .leaf,.door.started:hover .leaf{transform:rotateY(-18deg)}
+.door.today .leaf,.door.started .leaf{box-shadow:0 0 22px var(--gold);animation:pulse 2s ease-in-out infinite}
+.door:disabled{cursor:not-allowed}
+.door.locked .leaf,.door.empty .leaf,.door.waiting .leaf{background:linear-gradient(145deg,#1b2466,#0d1245);border-color:rgba(160,174,192,.4);color:var(--muted)}
+.door.solved .leaf,.door.gaveup .leaf{transform:rotateY(-105deg);opacity:0;pointer-events:none}
+.door.gaveup{background-color:#15152b}
+.door.solved .badge,.door.gaveup .badge{display:block;position:absolute;left:8px;top:8px;background:rgba(0,0,40,.8);border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:.1rem .6rem;font-size:.8rem;font-weight:700}
+.door.gaveup .badge{border-color:var(--muted);color:var(--muted)}
+@keyframes pulse{50%{box-shadow:0 0 6px var(--gold)}}
+
+h2{font-size:1.5rem;margin-bottom:.8rem}
+#board table{width:100%;border-collapse:collapse}
+#board th,#board td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+#board th{color:var(--muted);font-weight:600;font-size:.85rem}
+#board td:nth-child(n+3),#board th:nth-child(n+3){text-align:right}
+#board tr.mine td{color:var(--teal);font-weight:700}
+.note{color:var(--muted);line-height:1.5;margin:.6rem 0}
+.privacy{text-align:center;margin-top:2.5rem;font-size:.9rem}
+
+dialog{margin:auto;width:min(760px,94vw);max-height:92vh;overflow:auto;background:#060b3a;color:var(--white);border:1px solid rgba(0,255,204,.4);border-radius:16px}
+dialog::backdrop{background:rgba(0,0,20,.8)}
+.dlg{position:relative;padding:1.6rem}
+#dlgBody>*+*{margin-top:1rem}
+#dlgClose{position:absolute;top:.8rem;right:.8rem;background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}
+.head{display:flex;gap:1rem;align-items:center;padding-right:2rem}
+.chip{border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:.15rem .8rem;font-size:.85rem}
+.timer{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700}
+.task{line-height:1.6}
+.task>*+*{margin-top:.8rem}
+.task ul{padding-left:1.4rem}
+.task h4{color:var(--teal)}
+.task a,.files a{color:var(--teal)}
+.task pre{background:#000018;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:.8rem;overflow:auto;font-family:Consolas,monospace;font-size:.9rem;line-height:1.45}
+.task code{font-family:Consolas,monospace;background:#000018;border-radius:4px;padding:.05rem .3rem}
+.files{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
+.files img,.reward{max-width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.15)}
+.reward{display:block;width:min(360px,100%);margin-left:auto;margin-right:auto}
+.bigemoji{font-size:6rem;text-align:center}
+.tools,.score{color:var(--muted)}
+.score b{color:var(--gold);font-size:1.2rem}
+.hints p{background:rgba(255,207,86,.1);border-left:3px solid var(--gold);padding:.5rem .8rem;border-radius:4px;line-height:1.5}
+.hints p+p{margin-top:.5rem}
+.answer{display:flex;gap:.6rem}
+.stack{display:flex;flex-direction:column;gap:.7rem}
+input{flex:1;min-width:0;background:#000018;border:1px solid rgba(0,255,204,.4);border-radius:8px;color:var(--white);padding:.7rem .9rem;font-size:1rem}
+button.primary{background:var(--teal);color:var(--bg);border:0;border-radius:8px;padding:.7rem 1.3rem;font-size:1rem;font-weight:700;cursor:pointer}
+button.primary:disabled{opacity:.5;cursor:wait}
+button.ghost{background:none;border:1px dashed var(--gold);color:var(--gold);border-radius:8px;padding:.5rem .9rem;cursor:pointer}
+button.link{background:none;border:0;color:var(--teal);cursor:pointer;font-size:.95rem;text-decoration:underline;text-align:left}
+.feedback{color:#ff8a9a;min-height:1.3em}
+summary{cursor:pointer;color:var(--muted)}
+details>*+*{margin-top:.8rem}
+.diploma{border:3px double var(--gold);border-radius:12px;padding:1.4rem;text-align:center;background:rgba(255,207,86,.07);line-height:1.6}
+.diploma h3{font-size:2rem;color:var(--gold)}
+.diploma strong{display:block;font-size:1.3rem;color:var(--teal)}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+.game{display:block;width:100%;max-width:480px;margin-left:auto;margin-right:auto;border-radius:10px;border:1px solid rgba(255,255,255,.15);touch-action:none}
+.top{padding-left:1.6rem;color:var(--muted);line-height:1.6}
+
+#train{position:fixed;bottom:4px;left:100%;z-index:2;background:none;border:0;font-size:2rem;cursor:pointer;animation:ride 50s linear infinite}
+@keyframes ride{0%,70%{transform:translateX(0)}100%{transform:translateX(calc(-100vw - 4rem))}}
+@media(prefers-reduced-motion:reduce){#train{animation:none;left:auto;right:8px;opacity:.5}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <button id="lang" class="link"></button>
+  <h1></h1>
+  <p class="sub" data-t="sub"></p>
+  <div id="me"></div>
+</header>
+<main>
+  <section id="calendar" class="grid"></section>
+  <section id="board">
+    <h2 data-t="board"></h2>
+    <p class="note" data-t="rules"></p>
+    <table>
+      <thead><tr><th>#</th><th data-t="thNick"></th><th data-t="thDoors"></th><th data-t="thPoints"></th><th data-t="thTime"></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note" id="boardNote"></p>
+  </section>
+  <p class="note privacy"><span data-t="privacyLine"></span> <button class="link" id="privacy" data-t="privacy"></button></p>
+</main>
+<button id="train" aria-label="Lok" tabindex="-1">🚂</button>
+<dialog id="dlg"><div class="dlg"><button id="dlgClose" aria-label="Schließen">✕</button><div id="dlgBody"></div></div></dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
+const pad = (n) => String(n).padStart(2, '0');
+const clock = (s) => `${Math.floor(s / 60)}:${pad(s % 60)}`;
+let S, cleanup = () => {};
+
+// ---------- Sprache: Deutsch und Englisch ----------
+const TEXT = {
+  de: {
+    other: 'English', close: 'Schließen', train: 'Lok',
+    sub: 'Hinter jedem Türchen steckt ein kleines Rätsel – und an Heiligabend ein großes. Schnapp dir dein liebstes KI-Tool, finde das Lösungswort und nimm jedes Mal ein kleines Learning mit.',
+    board: '🏆 Rangliste',
+    rules: 'Pro Türchen: 100 Punkte + bis zu 100 Tempo-Bonus (fällt in 10 Minuten auf 0), −10 je Fehlversuch, −15 je Hinweis, mindestens 20. Aufgeben bringt 0 Punkte, macht aber den Weg zum nächsten Türchen frei.',
+    thNick: 'Nickname', thDoors: 'Türchen', thPoints: 'Punkte', thTime: 'Zeit',
+    privacyLine: '🔒 Dein Name und deine E-Mail-Adresse werden nicht gespeichert – sichtbar ist nur dein Nickname. Keine Weitergabe, kein Tracking.',
+    privacy: 'Datenschutz',
+    noServer: 'Der Server antwortet gerade nicht.',
+    error: (n) => `Fehler ${n}`,
+    running: '⏱ läuft',
+    points: (n) => `${n} Punkte`,
+    doorsDone: (a, b) => `${a}/${b} Türchen`,
+    logout: 'Abmelden',
+    login: '👤 Anmelden oder Konto anlegen',
+    signIn: '👤 Anmelden',
+    chooseNick: '👤 Nickname wählen und mitspielen',
+    opens: (date, hour) => `Öffnet am ${date} um ${hour} Uhr`,
+    door: (n) => `Türchen ${n}`,
+    badge: (n, p) => `${n} · ${p} P`,
+    badgeGaveup: (n) => `${n} · aufgegeben`,
+    boardLogin: 'Melde dich an, um die Rangliste zu sehen.',
+    boardEmpty: 'Noch keine Einträge – hol dir den ersten Platz!',
+    loginTitle: 'Anmelden',
+    email: (d) => `E-Mail-Adresse (@${d})`,
+    password: 'Passwort',
+    toRegister: 'Neu hier oder Passwort vergessen? Konto anlegen bzw. neues Passwort setzen',
+    registerTitle: 'Konto anlegen',
+    registerNote: (d) => `Mitspielen können alle mit einer @${d}-Adresse. Du bekommst einen Code per Mail; gespeichert wird von der Adresse nur ein Fingerabdruck, nicht die Adresse selbst. Gibt es zu der Adresse schon ein Konto, setzt du hiermit ein neues Passwort (der Nickname bleibt).`,
+    nick: 'Nickname für die Rangliste',
+    newPassword: 'Passwort (mindestens 8 Zeichen)',
+    requestCode: 'Code anfordern',
+    toLogin: 'Zurück zur Anmeldung',
+    codeTitle: 'Code eingeben',
+    codeNote: (e) => `Wir haben einen 6-stelligen Code an ${e} geschickt. Er ist 15 Minuten gültig – schau auch im Spam-Ordner nach.`,
+    devCode: (c) => `Testmodus ohne Mailversand – dein Code: ${c}`,
+    code: '6-stelliger Code',
+    confirm: 'Bestätigen',
+    nickTitle: 'Nickname wählen',
+    nickNote: 'Du bist über dein Firmenkonto angemeldet. Wähle noch einen Nickname – nur er erscheint in der Rangliste. Dein Name und deine E-Mail-Adresse werden nicht gespeichert.',
+    play: 'Mitspielen',
+    waiting: (n) => `Hier geht es weiter, sobald du Türchen ${n} gelöst oder aufgegeben hast.`,
+    openNote: 'Sobald du das Türchen öffnest, läuft die Zeit – auch wenn du die Seite schließt. Halte dein liebstes KI-Tool bereit: Der Tempo-Bonus schmilzt innerhalb von 10 Minuten.',
+    openDoor: '🎁 Türchen öffnen und Zeit starten',
+    download: (n) => `⬇ ${n} herunterladen`,
+    wrong: (n) => `❌ Leider falsch (−10 Punkte, Fehlversuch ${n}). Probier's nochmal!`,
+    answer: 'Lösung',
+    giveup: '🏳️ Aufgeben und Auflösung ansehen',
+    giveupSure: 'Wirklich aufgeben? Für dieses Türchen gibt es dann 0 Punkte. Zum Bestätigen nochmal klicken.',
+    tools: (s) => `🧰 Empfohlene Tools: ${s}`,
+    hint: (i) => `Hinweis ${i}:`,
+    nextHint: (i, n) => `💡 Hinweis ${i} von ${n} zeigen (−15 Punkte)`,
+    check: 'Prüfen',
+    solved: (n) => `🎉 Türchen ${n} gelöst!`,
+    gaveup: (n) => `Türchen ${n} aufgegeben`,
+    plusPoints: (p) => `+${p} Punkte`,
+    solvedStats: (time, wrong, hints) => ` · Zeit ${time} · Fehlversuche: ${wrong} · Hinweise: ${hints}`,
+    coal: ' · Dafür gibt es nur ein Stück Kohle – aber die Auflösung nimmst du trotzdem mit.',
+    again: (title) => `Aufgabe nochmal ansehen: ${title}`,
+    titles: ['Großmeister der Prompts', 'Ober-Wichtel für Künstliche Intelligenz', 'Geprüfter Prompt-Wichtel', 'Wichtel-Azubi mit Potenzial'],
+    diplomaIntro: '🎓 Überraschung: deine Urkunde',
+    diplomaBears: 'trägt ab sofort den Titel',
+    diplomaStats: (a, b, p, rank, n) => `${a} von ${b} Türchen gelöst · ${p} Punkte · Platz ${rank} von ${n}`,
+    diplomaBye: 'Frohe Weihnachten! 🎄 PS: Hast du die kleine Lok schon erwischt, die unten über die Seite fährt?',
+    gameTitle: '🚂 Geheimer Paket-Express',
+    gameInfo: 'Steuere die Lok mit ← → oder mit Maus bzw. Finger und fang die Pakete 🎁. Jedes verpasste Paket und jedes Stück Kohle 🌑 kostet ein Leben.',
+    gameTop: (nick, score) => `${nick} – ${score} Pakete`,
+    gameScore: (n) => `Pakete: ${n}`,
+    gameOver: (n) => `Endstation! ${n} Pakete eingesammelt.`,
+    gameLogin: ' Melde dich an, um in die Bestenliste zu kommen.',
+    gameAgain: 'Nochmal', gameStart: 'Abfahrt!', gameBoard: 'Bestenliste',
+    privacyTitle: '🔒 Datenschutz',
+    privacyDoc: (entra, date) => [
+      '**Kurz gesagt:** Dein Name und deine E-Mail-Adresse werden nicht gespeichert und sind für niemanden sichtbar. Andere sehen nur deinen selbst gewählten Nickname. Es werden keine Daten weitergegeben.',
+      entra
+        ? '# Anmeldung\nDie Anmeldung übernimmt Microsoft Entra ID mit deinem Firmenkonto. Die Seite bekommt dabei deine Konto-Kennung übermittelt, speichert davon aber ausschließlich einen Fingerabdruck (Hash), aus dem sich weder Name noch Adresse ablesen lassen. Er dient nur dazu, dein Konto wiederzuerkennen.'
+        : '# E-Mail-Adresse\nDie Adresse wird nur gebraucht, um dir den Anmeldecode zu schicken und zu prüfen, ob du mitspielen darfst. Gespeichert wird davon ausschließlich ein Fingerabdruck (Hash), aus dem sich die Adresse nicht ablesen lässt. Er dient nur dazu, dein Konto bei der Anmeldung wiederzuerkennen.',
+      `# Was gespeichert wird\n- dein Nickname${entra ? '' : ' und dein Passwort (nur als Hash, nie im Klartext)'}\n- dein Spielstand: geöffnete Türchen, Zeiten, Fehlversuche, Hinweise und Bestwerte\n- der Zeitpunkt, an dem das Konto angelegt wurde`,
+      '# Was andere sehen\nNur deinen Nickname zusammen mit Türchen, Punkten und Zeit in den Ranglisten.',
+      `# Cookies und Tracking\n${entra
+        ? 'Die Seite selbst setzt kein Cookie; das Anmelde-Cookie stammt von der Azure-Anmeldung.'
+        : 'Nach der Anmeldung setzt die Seite ein einziges, technisch notwendiges Cookie, damit du angemeldet bleibst (höchstens 40 Tage, beim Abmelden wird es gelöscht).'} Die gewählte Sprache merkt sich dein Browser lokal. Es gibt kein Tracking, keine Analyse-Werkzeuge, keine Werbung und keine eingebundenen Inhalte anderer Anbieter.`,
+      `# Schutz vor Missbrauch\n${entra
+        ? 'Lösungsversuche werden kurzzeitig gezählt.'
+        : 'Anmelde- und Lösungsversuche werden kurzzeitig gezählt. Beim Anfordern eines Codes wird dafür vorübergehend auch die IP-Adresse vermerkt.'} Unabhängig davon kann der Hosting-Anbieter, wie bei Websites üblich, technische Zugriffsprotokolle führen.`,
+      '# Weitergabe\nEs werden keine Daten an Dritte weitergegeben, verkauft oder ausgewertet. Sie liegen ausschließlich auf dem Server dieser Seite und werden nur für den Adventskalender verwendet.',
+      `# Löschung\nAm ${date} werden alle Konten und Spielstände automatisch und vollständig gelöscht.`,
+      '# Verantwortlich\nAndreas Haus, LMC EN CCI',
+    ].join('\n\n'),
+  },
+  en: {
+    other: 'Deutsch', close: 'Close', train: 'Locomotive',
+    sub: 'Behind every door there is a small puzzle – and a big one on Christmas Eve. Grab your favourite AI tool, find the answer and take away a little learning each time.',
+    board: '🏆 Leaderboard',
+    rules: 'Per door: 100 points + up to 100 speed bonus (drops to 0 within 10 minutes), −10 per wrong attempt, −15 per hint, at least 20. Giving up scores 0 points but clears the way to the next door.',
+    thNick: 'Nickname', thDoors: 'Doors', thPoints: 'Points', thTime: 'Time',
+    privacyLine: '🔒 Your name and email address are not stored – only your nickname is visible. Nothing is shared, nothing is tracked.',
+    privacy: 'Privacy',
+    noServer: 'The server is not responding right now.',
+    error: (n) => `Error ${n}`,
+    running: '⏱ running',
+    points: (n) => `${n} points`,
+    doorsDone: (a, b) => `${a}/${b} doors`,
+    logout: 'Sign out',
+    login: '👤 Sign in or create an account',
+    signIn: '👤 Sign in',
+    chooseNick: '👤 Choose a nickname and play',
+    opens: (date, hour) => `Opens on ${date} at ${hour}:00`,
+    door: (n) => `Door ${n}`,
+    badge: (n, p) => `${n} · ${p} pts`,
+    badgeGaveup: (n) => `${n} · given up`,
+    boardLogin: 'Sign in to see the leaderboard.',
+    boardEmpty: 'No entries yet – grab first place!',
+    loginTitle: 'Sign in',
+    email: (d) => `Email address (@${d})`,
+    password: 'Password',
+    toRegister: 'New here or forgot your password? Create an account or set a new password',
+    registerTitle: 'Create an account',
+    registerNote: (d) => `Anyone with an @${d} address can play. You will receive a code by email; only a fingerprint of the address is stored, not the address itself. If an account already exists for the address, this sets a new password (the nickname stays).`,
+    nick: 'Nickname for the leaderboard',
+    newPassword: 'Password (at least 8 characters)',
+    requestCode: 'Request code',
+    toLogin: 'Back to sign-in',
+    codeTitle: 'Enter code',
+    codeNote: (e) => `We have sent a 6-digit code to ${e}. It is valid for 15 minutes – check your spam folder too.`,
+    devCode: (c) => `Test mode without email – your code: ${c}`,
+    code: '6-digit code',
+    confirm: 'Confirm',
+    nickTitle: 'Choose a nickname',
+    nickNote: 'You are signed in with your company account. Just choose a nickname – only that appears on the leaderboard. Your name and email address are not stored.',
+    play: 'Play',
+    waiting: (n) => `You can continue here once you have solved or given up door ${n}.`,
+    openNote: 'As soon as you open the door, the clock is running – even if you close the page. Have your favourite AI tool ready: the speed bonus melts away within 10 minutes.',
+    openDoor: '🎁 Open the door and start the clock',
+    download: (n) => `⬇ Download ${n}`,
+    wrong: (n) => `❌ Sorry, that's wrong (−10 points, wrong attempt ${n}). Try again!`,
+    answer: 'Answer',
+    giveup: '🏳️ Give up and see the solution',
+    giveupSure: 'Really give up? You will get 0 points for this door. Click again to confirm.',
+    tools: (s) => `🧰 Recommended tools: ${s}`,
+    hint: (i) => `Hint ${i}:`,
+    nextHint: (i, n) => `💡 Show hint ${i} of ${n} (−15 points)`,
+    check: 'Check',
+    solved: (n) => `🎉 Door ${n} solved!`,
+    gaveup: (n) => `Door ${n} given up`,
+    plusPoints: (p) => `+${p} points`,
+    solvedStats: (time, wrong, hints) => ` · Time ${time} · Wrong attempts: ${wrong} · Hints: ${hints}`,
+    coal: ' · That only earns you a lump of coal – but you still take the solution with you.',
+    again: (title) => `See the task again: ${title}`,
+    titles: ['Grandmaster of Prompts', 'Chief Elf for Artificial Intelligence', 'Certified Prompt Elf', 'Apprentice Elf with Potential'],
+    diplomaIntro: '🎓 Surprise: your certificate',
+    diplomaBears: 'now holds the title',
+    diplomaStats: (a, b, p, rank, n) => `${a} of ${b} doors solved · ${p} points · rank ${rank} of ${n}`,
+    diplomaBye: 'Merry Christmas! 🎄 PS: Have you caught the little locomotive that travels across the bottom of the page yet?',
+    gameTitle: '🚂 Secret Parcel Express',
+    gameInfo: 'Steer the locomotive with ← → or with mouse or finger and catch the parcels 🎁. Every missed parcel and every lump of coal 🌑 costs a life.',
+    gameTop: (nick, score) => `${nick} – ${score} parcels`,
+    gameScore: (n) => `Parcels: ${n}`,
+    gameOver: (n) => `End of the line! ${n} parcels collected.`,
+    gameLogin: ' Sign in to get on the high-score list.',
+    gameAgain: 'Again', gameStart: 'All aboard!', gameBoard: 'High scores',
+    privacyTitle: '🔒 Privacy',
+    privacyDoc: (entra, date) => [
+      '**In short:** Your name and email address are not stored and are not visible to anyone. Others only see the nickname you chose. No data is passed on.',
+      entra
+        ? '# Sign-in\nSign-in is handled by Microsoft Entra ID with your company account. In the process the site receives your account identifier, but stores only a fingerprint (hash) of it, from which neither name nor address can be read. It is used solely to recognise your account.'
+        : '# Email address\nThe address is only needed to send you the sign-in code and to check whether you are allowed to play. Only a fingerprint (hash) of it is stored, from which the address cannot be read. It is used solely to recognise your account when you sign in.',
+      `# What is stored\n- your nickname${entra ? '' : ' and your password (only as a hash, never in plain text)'}\n- your progress: opened doors, times, wrong attempts, hints and best scores\n- the time your account was created`,
+      '# What others see\nOnly your nickname together with doors, points and time on the leaderboards.',
+      `# Cookies and tracking\n${entra
+        ? 'The site itself sets no cookie; the sign-in cookie comes from the Azure sign-in.'
+        : 'After you sign in, the site sets a single, technically necessary cookie to keep you signed in (40 days at most, deleted when you sign out).'} Your browser remembers the chosen language locally. There is no tracking, no analytics, no advertising and no embedded content from other providers.`,
+      `# Protection against abuse\n${entra
+        ? 'Answer attempts are counted for a short time.'
+        : 'Sign-in and answer attempts are counted for a short time. When a code is requested, the IP address is also noted temporarily for this purpose.'} Independently of this, the hosting provider may keep technical access logs, as is usual for websites.`,
+      '# Sharing\nNo data is passed on to third parties, sold or analysed. It is kept solely on the server of this site and used only for the Advent calendar.',
+      `# Deletion\nOn ${date}, all accounts and scores will be deleted automatically and completely.`,
+      '# Responsible\nAndreas Haus, LMC EN CCI',
+    ].join('\n\n'),
+  },
+};
+let lang = localStorage.getItem('aoai-lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
+const t = (key, ...args) => { const v = TEXT[lang][key]; return typeof v === 'function' ? v(...args) : v; };
+const locale = () => (lang === 'de' ? 'de-DE' : 'en-GB');
+
+async function api(action, body) {
+  const opts = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
+  const r = await fetch(`api.php?a=${action}&lang=${lang}`, opts);
+  const data = await r.json().catch(() => ({ error: t('noServer') }));
+  if (!r.ok) throw new Error(data.error || t('error', r.status));
+  if (data.state) { S = data.state; render(); }
+  return data;
+}
+
+// ---------- Mini-Markdown: Absätze, Listen, Überschriften, ```Code```, `code`, **fett**, *kursiv*, [Links](https://…)
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const inline = (s) => esc(s)
+  .replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+function md(src) {
+  const out = [];
+  let para = [], list = null, code = null;
+  const flush = () => {
+    if (para.length) out.push(`<p>${para.map(inline).join('<br>')}</p>`);
+    if (list) out.push(`<ul>${list.map((l) => `<li>${inline(l)}</li>`).join('')}</ul>`);
+    para = []; list = null;
+  };
+  for (const line of src.replace(/\r/g, '').split('\n')) {
+    if (code) {
+      if (line.startsWith('```')) { out.push(`<pre>${esc(code.join('\n'))}</pre>`); code = null; } else code.push(line);
+    } else if (line.startsWith('```')) { flush(); code = []; }
+    else if (/^[-*] /.test(line)) { if (!list) { flush(); list = []; } list.push(line.slice(2)); }
+    else if (/^#+ /.test(line)) { flush(); out.push(`<h4>${inline(line.replace(/^#+ /, ''))}</h4>`); }
+    else if (!line.trim()) flush();
+    else { if (list) flush(); para.push(line); }
+  }
+  flush();
+  return out.join('\n');
+}
+
+// ---------- Seite ----------
+// Feste Texte der Seite in der gewählten Sprache.
+function texts() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
+  $('#lang').textContent = t('other');
+  $('#train').ariaLabel = t('train');
+  $('#dlgClose').ariaLabel = t('close');
+}
+function render() {
+  texts();
+  const LABEL = { locked: '🔒', waiting: '⏳', started: t('running'), empty: '…' };
+  document.title = S.title;
+  const words = S.title.split(' ');
+  $('h1').replaceChildren(`🎄 ${words.slice(0, -1).join(' ')} `, el('span', { textContent: words.at(-1) }));
+  const solved = S.doors.filter((d) => d.status === 'solved');
+  $('#me').replaceChildren(...(S.user
+    ? [`👤 ${S.user.nick}`, el('b', { textContent: t('points', solved.reduce((n, d) => n + d.points, 0)) }), t('doorsDone', solved.length, S.doors.length),
+      S.login === 'entra' ? null : el('button', { className: 'link', textContent: t('logout'), onclick: () => api('logout', {}) })].filter(Boolean)
+    : [el('button', { className: 'link', textContent: t(S.login !== 'entra' ? 'login' : S.needNick ? 'chooseNick' : 'signIn'), onclick: showLogin })]));
+
+  $('#calendar').replaceChildren(...S.doors.map((d) => {
+    const done = d.status === 'solved' || d.status === 'gaveup';
+    const b = el('button', {
+      className: `door ${d.status}${d.day === S.bigDay ? ' big' : ''}${d.today && !done ? ' today' : ''}`,
+      disabled: d.status === 'locked' || d.status === 'empty',
+      title: d.status === 'locked'
+        ? t('opens', new Date(2000, S.month - 1, d.day).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }), S.releaseHour)
+        : t('door', d.day),
+      onclick: () => clickDoor(d),
+    },
+    el('span', { className: 'back', textContent: d.status === 'gaveup' ? '🌑' : d.image ? '' : d.emoji || '' }),
+    el('span', { className: 'leaf' }, el('span', { className: 'num', textContent: d.day }), el('span', { className: 'tag', textContent: LABEL[d.status] || '' })),
+    el('span', { className: 'badge', textContent: d.status === 'solved' ? t('badge', d.day, d.points) : t('badgeGaveup', d.day) }));
+    if (d.image) b.style.backgroundImage = `url("api.php?a=reward&door=${d.day}")`;
+    return b;
+  }));
+
+  $('#board table').hidden = !S.board.length;
+  $('#board tbody').replaceChildren(...S.board.map((p, i) => el('tr', { className: p.nick === S.user?.nick ? 'mine' : '' },
+    ...[['🥇', '🥈', '🥉'][i] || i + 1, p.nick, p.doors, p.points, clock(p.seconds)].map((v) => el('td', { textContent: v })))));
+  $('#boardNote').textContent = !S.user ? t('boardLogin') : S.board.length ? '' : t('boardEmpty');
+}
+
+// ---------- Dialog ----------
+const dlg = $('#dlg');
+function view(...nodes) {
+  cleanup(); cleanup = () => {};
+  $('#dlgBody').replaceChildren(...nodes.filter(Boolean));
+  if (!dlg.open) dlg.showModal();
+  // Fokus im Dialog halten, damit Esc auch nach einem Wechsel der Ansicht schließt.
+  if (!dlg.contains(document.activeElement)) $('#dlgClose').focus();
+}
+dlg.addEventListener('close', () => { cleanup(); cleanup = () => {}; });
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+$('#dlgClose').onclick = () => dlg.close();
+const h2 = (textContent) => el('h2', { textContent });
+const note = (textContent) => el('p', { className: 'note', textContent });
+
+// ---------- Konto ----------
+const field = (name, placeholder, extra) => el('input', { name, placeholder, required: true, ...extra });
+function form(fields, label, onsubmit) {
+  const msg = el('p', { className: 'feedback' });
+  const btn = el('button', { className: 'primary', textContent: label });
+  const f = el('form', { className: 'stack', onsubmit: async (ev) => {
+    ev.preventDefault(); btn.disabled = true; msg.textContent = '';
+    try { await onsubmit(Object.fromEntries(new FormData(f))); } catch (e) { msg.textContent = e.message; }
+    btn.disabled = false;
+  } }, ...fields, btn, msg);
+  return f;
+}
+const emailField = () => field('email', t('email', S.domain), { type: 'email', autocomplete: 'username' });
+function showLogin() {
+  // Entra-Modus: Azure meldet an, hier fehlt höchstens noch der Nickname.
+  if (S.login === 'entra') {
+    return S.needNick ? showNick() : location.assign(`/.auth/login/aad?post_login_redirect_uri=${encodeURIComponent(location.pathname)}`);
+  }
+  view(h2(t('loginTitle')),
+    form([emailField(), field('password', t('password'), { type: 'password', autocomplete: 'current-password' })], t('loginTitle'),
+      async (v) => { await api('login', v); dlg.close(); }),
+    el('button', { className: 'link', textContent: t('toRegister'), onclick: showRegister }));
+}
+function showNick() {
+  view(h2(t('nickTitle')), note(t('nickNote')),
+    form([field('nick', t('nick'), { maxLength: 24, autocomplete: 'off' })], t('play'),
+      async (v) => { await api('nick', v); dlg.close(); }));
+}
+function showRegister() {
+  view(h2(t('registerTitle')),
+    note(t('registerNote', S.domain)),
+    form([emailField(), field('nick', t('nick'), { maxLength: 24, autocomplete: 'off' }),
+      field('password', t('newPassword'), { type: 'password', minLength: 8, autocomplete: 'new-password' })], t('requestCode'),
+    async (v) => { const r = await api('register', v); showCode(v.email, r.devCode); }),
+    el('button', { className: 'link', textContent: t('toLogin'), onclick: showLogin }));
+}
+function showCode(email, devCode) {
+  view(h2(t('codeTitle')),
+    note(t('codeNote', email)),
+    devCode ? note(t('devCode', devCode)) : null,
+    form([field('code', t('code'), { inputMode: 'numeric', maxLength: 6, autocomplete: 'one-time-code' })], t('confirm'),
+      async (v) => { await api('verify', { email, code: v.code }); dlg.close(); }));
+}
+
+// ---------- Datenschutz ----------
+$('#privacy').onclick = () => view(h2(t('privacyTitle')), el('div', { className: 'task', innerHTML: md(t('privacyDoc', S.login === 'entra',
+  new Date(S.purgeDate).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))) }));
+
+// ---------- Türchen ----------
+function clickDoor(d) {
+  if (!S.user) return showLogin();
+  if (d.status === 'waiting') {
+    const first = S.doors.find((x) => x.status === 'open' || x.status === 'started');
+    return view(h2(t('door', d.day)), note(t('waiting', first.day)));
+  }
+  if (d.status !== 'open') return openDoor(d.day);
+  view(h2(t('door', d.day)),
+    note(t('openNote')),
+    el('button', { className: 'primary', textContent: t('openDoor'), onclick: () => openDoor(d.day) }));
+}
+async function openDoor(day) {
+  try { showDoor((await api('open', { door: day })).door); } catch (e) { view(el('p', { className: 'feedback', textContent: e.message })); }
+}
+const showDoor = (v, fresh) => (v.status === 'started' ? showTask(v) : showDone(v, fresh));
+
+function files(v) {
+  return el('div', { className: 'files' }, ...v.attachments.flatMap((name) => {
+    const url = `api.php?a=file&door=${v.day}&name=${encodeURIComponent(name)}`;
+    return [/\.(png|jpe?g|gif|webp)$/i.test(name) ? el('img', { src: url, alt: name }) : null,
+      el('a', { href: `${url}&dl=1`, download: name, textContent: t('download', name) })];
+  }));
+}
+
+function showTask(v) {
+  const t0 = Date.now() - v.elapsed * 1000;
+  const timer = el('span', { className: 'timer' });
+  const tick = () => { timer.textContent = `⏱ ${clock(Math.round((Date.now() - t0) / 1000))}`; };
+  const msg = el('p', { className: 'feedback', textContent: v.note || '' });
+  const run = async (action, extra) => {
+    try {
+      const r = await api(action, { door: v.day, ...extra });
+      if (action === 'answer' && !r.correct) r.door.note = t('wrong', r.door.wrong);
+      showDoor(r.door, true);
+    } catch (e) { msg.textContent = e.message; }
+  };
+  const input = el('input', { placeholder: t('answer'), autocomplete: 'off', spellcheck: false });
+  const give = el('button', { className: 'link', type: 'button', textContent: t('giveup'), onclick: () => {
+    if (give.dataset.sure) return run('giveup');
+    give.dataset.sure = 1;
+    give.textContent = t('giveupSure');
+  } });
+  view(el('div', { className: 'head' }, el('span', { className: 'chip', textContent: `${t('door', v.day)}${v.topic ? ` · ${v.topic}` : ''}` }), timer),
+    h2(v.title),
+    el('div', { className: 'task', innerHTML: md(v.task) }),
+    files(v),
+    v.tools ? el('p', { className: 'tools', textContent: t('tools', v.tools) }) : null,
+    el('div', { className: 'hints' }, ...v.hints.map((h, i) => el('p', { innerHTML: `💡 <b>${t('hint', i + 1)}</b> ${inline(h)}` }))),
+    v.hints.length < v.hintsTotal ? el('button', { className: 'ghost', type: 'button', onclick: () => run('hint'),
+      textContent: t('nextHint', v.hints.length + 1, v.hintsTotal) }) : null,
+    el('form', { className: 'answer', onsubmit: (ev) => { ev.preventDefault(); if (input.value.trim()) run('answer', { answer: input.value }); } },
+      input, el('button', { className: 'primary', textContent: t('check') })),
+    msg, give);
+  tick();
+  const ticker = setInterval(tick, 1000);
+  cleanup = () => clearInterval(ticker);
+  input.focus();
+}
+
+function showDone(v, fresh) {
+  const solved = v.status === 'solved';
+  view(h2(solved ? t('solved', v.day) : t('gaveup', v.day)),
+    el('p', { className: 'score' }, el('b', { textContent: t('plusPoints', v.points) }),
+      solved ? t('solvedStats', clock(v.seconds), v.wrong, v.hints.length) : t('coal')),
+    v.image ? el('img', { className: 'reward', src: `api.php?a=reward&door=${v.day}`, alt: '' }) : el('div', { className: 'bigemoji', textContent: solved ? v.emoji : '🌑' }),
+    el('div', { className: 'task', innerHTML: md(v.solution) }),
+    solved && v.day === S.bigDay ? diploma() : null,
+    el('details', {}, el('summary', { textContent: t('again', v.title) }), el('div', { className: 'task', innerHTML: md(v.task) }), files(v)));
+  if (solved && fresh && v.day === S.bigDay) confetti();
+}
+
+// ---------- Überraschung am großen Türchen ----------
+function diploma() {
+  const solved = S.doors.filter((d) => d.status === 'solved');
+  const share = solved.length / S.doors.length;
+  const title = t('titles')[share === 1 ? 0 : share >= .7 ? 1 : share >= .4 ? 2 : 3];
+  return el('div', { className: 'diploma' },
+    el('p', { textContent: t('diplomaIntro') }),
+    el('h3', { textContent: S.user.nick }),
+    el('p', { textContent: t('diplomaBears') }),
+    el('strong', { textContent: title }),
+    el('p', { textContent: t('diplomaStats', solved.length, S.doors.length, solved.reduce((n, d) => n + d.points, 0), S.board.findIndex((p) => p.nick === S.user.nick) + 1, S.board.length) }),
+    el('p', { textContent: t('diplomaBye') }));
+}
+function confetti() {
+  const c = el('canvas', { className: 'confetti', width: innerWidth, height: innerHeight });
+  dlg.append(c);
+  const ctx = c.getContext('2d'), colors = ['#00ffcc', '#ffcf56', '#ff5a6e', '#ffffff'], end = Date.now() + 7000;
+  const bits = Array.from({ length: 180 }, () => ({ x: Math.random() * c.width, y: -Math.random() * c.height, v: 2 + Math.random() * 4, s: 6 + Math.random() * 6, c: colors[Math.floor(Math.random() * 4)], w: Math.random() * 6 }));
+  (function frame() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (const b of bits) { b.y += b.v; b.w += .1; ctx.fillStyle = b.c; ctx.fillRect(b.x + Math.sin(b.w) * 12, b.y, b.s, b.s * .6); }
+    if (Date.now() < end && dlg.open) requestAnimationFrame(frame); else c.remove();
+  })();
+}
+
+// ---------- Verstecktes Spiel: Lok anklicken oder "lok" tippen ----------
+function showGame() {
+  const W = 480, H = 520, keys = {};
+  const cv = el('canvas', { className: 'game', width: W, height: H }), ctx = cv.getContext('2d');
+  const info = note(t('gameInfo'));
+  const top = el('ol', { className: 'top' });
+  const showTop = (r) => top.replaceChildren(...r.top.map((p) => el('li', { textContent: t('gameTop', p.nick, p.score) })));
+  let x = W / 2, items = [], score = 0, lives = 3, spawn = 0, last = 0, running = false;
+  const draw = () => {
+    ctx.fillStyle = '#060b3a'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#e1ebf5'; ctx.fillRect(0, H - 20, W, 20);
+    ctx.textAlign = 'center'; ctx.font = '34px serif';
+    for (const it of items) ctx.fillText(it.coal ? '🌑' : '🎁', it.x, it.y);
+    ctx.font = '48px serif'; ctx.fillText('🚂', x, H - 22);
+    ctx.textAlign = 'left'; ctx.font = '18px Segoe UI, sans-serif'; ctx.fillStyle = '#ffcf56';
+    ctx.fillText(`${t('gameScore', score)}   ${'❤️'.repeat(Math.max(0, lives))}`, 12, 26);
+  };
+  const over = () => {
+    running = false; start.hidden = false; start.textContent = t('gameAgain');
+    info.textContent = `${t('gameOver', score)}${S.user ? '' : t('gameLogin')}`;
+    if (S.user) api('game', { score }).then(showTop).catch(() => {});
+  };
+  const frame = (ts) => {
+    if (!running) return;
+    const dt = Math.min(50, ts - last) / 1000; last = ts;
+    x = Math.max(30, Math.min(W - 30, x + ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * 460 * dt));
+    spawn -= dt;
+    if (spawn <= 0) { items.push({ x: 30 + Math.random() * (W - 60), y: -10, coal: Math.random() < .25 }); spawn = Math.max(.35, 1 - score * .02); }
+    items = items.filter((it) => {
+      it.y += (150 + score * 6) * dt;
+      const caught = it.y > H - 70 && it.y < H - 10 && Math.abs(it.x - x) < 40;
+      if (caught) { if (it.coal) lives--; else score++; } else if (it.y > H + 20 && !it.coal) lives--;
+      return !caught && it.y <= H + 20;
+    });
+    draw();
+    if (lives > 0) requestAnimationFrame(frame); else over();
+  };
+  const start = el('button', { className: 'primary', textContent: t('gameStart'), onclick: () => {
+    x = W / 2; items = []; score = 0; lives = 3; spawn = 0; running = true; start.hidden = true;
+    requestAnimationFrame((ts) => { last = ts; frame(ts); });
+  } });
+  const key = (ev) => { if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { keys[ev.key] = ev.type === 'keydown'; ev.preventDefault(); } };
+  cv.onpointermove = (ev) => { x = ev.offsetX / cv.clientWidth * W; };
+  view(h2(t('gameTitle')), info, cv, start, el('h4', { textContent: t('gameBoard') }), top);
+  addEventListener('keydown', key); addEventListener('keyup', key);
+  cleanup = () => { running = false; removeEventListener('keydown', key); removeEventListener('keyup', key); };
+  draw();
+  api('game').then(showTop).catch(() => {});
+}
+$('#train').onclick = showGame;
+let typed = '';
+addEventListener('keydown', (ev) => {
+  if (ev.target.tagName === 'INPUT' || dlg.open) return;
+  typed = (typed + ev.key).slice(-3).toLowerCase();
+  if (typed === 'lok') showGame();
+});
+
+// ---------- Schnee ----------
+function snow() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#snow'), ctx = c.getContext('2d');
+  const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+  addEventListener('resize', resize); resize();
+  const flakes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, v: .0006 + Math.random() * .0012, w: Math.random() * 6.28 }));
+  (function frame() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    for (const f of flakes) {
+      f.y = (f.y + f.v) % 1; f.w += .01;
+      ctx.beginPath(); ctx.arc(f.x * c.width + Math.sin(f.w) * 12, f.y * c.height, f.r, 0, 6.28); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  })();
+}
+
+snow();
+texts();
+$('#lang').onclick = () => {
+  lang = lang === 'de' ? 'en' : 'de';
+  localStorage.setItem('aoai-lang', lang);
+  if (dlg.open) dlg.close();
+  texts();
+  api('state').catch(() => {});
+};
+api('state').catch((e) => { $('.sub').textContent = e.message; });
+</script>
+</body>
+</html>
