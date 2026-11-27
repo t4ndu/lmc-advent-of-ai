@@ -1,0 +1,20 @@
+{
+  "title": "Zählen ist schwer",
+  "topic": "KI-Grundlagen",
+  "emoji": "🔢",
+  "tools": "Ein Chatbot mit Code-Ausführung – oder KI-generierter Code, den du selbst startest",
+  "hints": [
+    "Verlass dich nicht auf das Bauchgefühl des Modells: Bitte die KI, ein kleines Programm zu schreiben, das zählt.",
+    "Excel geht auch: =LÄNGE(A1)-LÄNGE(WECHSELN(KLEIN(A1);\"e\";\"\")) zählt alle E in Zelle A1."
+  ],
+  "answers": ["43", "dreiundvierzig", "forty-three"],
+  "en": {
+    "title": "Counting is hard",
+    "topic": "AI basics",
+    "tools": "A chatbot with code execution – or AI-generated code that you run yourself",
+    "hints": [
+      "Don't rely on the model's gut feeling: ask the AI to write a small program that counts.",
+      "Excel works too: =LEN(A1)-LEN(SUBSTITUTE(LOWER(A1),\"e\",\"\")) counts every E in cell A1."
+    ]
+  }
+}

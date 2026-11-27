@@ -1,0 +1,22 @@
+{
+  "title": "Die verlorene Anforderung",
+  "topic": "Dokumentenvergleich",
+  "emoji": "📜",
+  "tools": "Ein Chatbot mit Datei-Upload oder genug Platz für beide Texte",
+  "attachments": ["lastenheft_version_A.txt", "lastenheft_version_B.txt"],
+  "hints": [
+    "Lass die KI alle Unterschiede auflisten und jeden einzeln einstufen: nur anders formuliert oder inhaltlich anders?",
+    "Achte auf die Wörter MUSS und SOLL – sie sind nicht gleich verbindlich."
+  ],
+  "answers": ["REQ-017", "REQ-17", "017", "17"],
+  "en": {
+    "title": "The lost requirement",
+    "topic": "Document comparison",
+    "tools": "A chatbot with file upload or enough room for both texts",
+    "attachments": ["spec_version_A.txt", "spec_version_B.txt"],
+    "hints": [
+      "Have the AI list all differences and classify each one: merely reworded, or different in substance?",
+      "Watch the words MUST and SHOULD – they are not equally binding."
+    ]
+  }
+}

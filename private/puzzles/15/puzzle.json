@@ -1,0 +1,21 @@
+{
+  "title": "Das Display der Schlittensteuerung",
+  "topic": "Pixelcodes",
+  "emoji": "🎅",
+  "tools": "Ein Chatbot mit Code-Ausführung – oder KI-generierter Code, den du selbst startest",
+  "attachments": ["schlittendisplay.png"],
+  "hints": [
+    "Die versteckten Bildpunkte weichen nur um ein bis zwei Helligkeitsstufen vom dunkelblauen Hintergrund ab.",
+    "Lass dir ein Skript schreiben, das alle Pixel weiß färbt, die fast, aber nicht genau die Hintergrundfarbe haben, und alles andere schwarz."
+  ],
+  "answers": ["CCD&TDD", "CCD und TDD", "CCD and TDD"],
+  "en": {
+    "title": "The sleigh control display",
+    "topic": "Pixel codes",
+    "tools": "A chatbot with code execution – or AI-generated code that you run yourself",
+    "hints": [
+      "The hidden pixels differ from the dark blue background by only one or two brightness levels.",
+      "Have a script written that colours every pixel white that has almost, but not exactly, the background colour, and everything else black."
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Glockenfunk vom Nordpol",
+  "topic": "Mustererkennung",
+  "emoji": "⛄",
+  "tools": "Ein Chatbot deiner Wahl",
+  "hints": [
+    "Es gibt nur zwei Signale: kurz und lang. Welcher berühmte Code kommt mit genau zwei Zeichen aus?",
+    "Bim ist ein Punkt, BAMM ein Strich – es ist Morsecode."
+  ],
+  "answers": ["SCHNEEMANN", "SNOWMAN"],
+  "en": {
+    "title": "Bell signals from the North Pole",
+    "topic": "Pattern recognition",
+    "tools": "Any chatbot you like",
+    "hints": [
+      "There are only two signals: short and long. Which famous code gets by with exactly two symbols?",
+      "Bim is a dot, BAMM is a dash – it is Morse code."
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Was macht dieser Code?",
+  "topic": "Code verstehen",
+  "emoji": "⭐",
+  "tools": "Ein Chatbot, am besten mit Code-Ausführung",
+  "hints": [
+    "Lass dir zuerst jede Zeile erklären. Bitte die KI dann, die Umkehrfunktion zu schreiben und auszuführen.",
+    "Rückwärts: die beiden -1 entfernen, je Position 7 * (i % 3) abziehen, XOR mit 42, durch 3 teilen, in Zeichen umwandeln und das Wort umdrehen."
+  ],
+  "answers": ["ZIMTSTERN", "Cinnamon star"],
+  "en": {
+    "title": "What does this code do?",
+    "topic": "Understanding code",
+    "tools": "A chatbot, ideally with code execution",
+    "hints": [
+      "First have every line explained to you. Then ask the AI to write the inverse function and run it.",
+      "Backwards: remove the two -1 values, subtract 7 * (i % 3) per position, XOR with 42, divide by 3, convert to characters and reverse the word."
+    ]
+  }
+}

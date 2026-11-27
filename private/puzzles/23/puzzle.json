@@ -1,0 +1,20 @@
+{
+  "title": "Schnitzeljagd am Nordpol",
+  "topic": "Schritt für Schritt",
+  "emoji": "🔮",
+  "tools": "Ein Chatbot deiner Wahl",
+  "hints": [
+    "Station 1 ist Base64 und erklärt, wie die beiden anderen Stationen zusammenhängen.",
+    "Die meisten Flugstunden hat Vixen mit der Startnummer 14. Verschiebe jeden Buchstaben von Station 3 um 14 Stellen zurück."
+  ],
+  "answers": ["SCHNEEKUGEL", "Snow globe"],
+  "en": {
+    "title": "Scavenger hunt at the North Pole",
+    "topic": "Step by step",
+    "tools": "Any chatbot you like",
+    "hints": [
+      "Station 1 is Base64 and explains how the other two stations are connected.",
+      "Vixen has the most flight hours, with start number 14. Shift every letter of station 3 back by 14 places."
+    ]
+  }
+}

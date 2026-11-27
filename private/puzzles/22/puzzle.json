@@ -1,0 +1,20 @@
+{
+  "title": "Wichtelisch für Anfänger",
+  "topic": "Lernen aus Beispielen",
+  "emoji": "🗣️",
+  "tools": "Ein Chatbot deiner Wahl",
+  "hints": [
+    "Lass die KI zuerst eine Vokabelliste und die Grammatikregeln aus den Beispielen ableiten, erst dann übersetzen.",
+    "Das Verb steht vorn, dann wer etwas tut, dann womit. Die Mehrzahl endet auf -ti, Eigenschaftswörter stehen unverändert hinter dem Hauptwort."
+  ],
+  "answers": ["lena noluti gol suriti pim"],
+  "en": {
+    "title": "Elvish for beginners",
+    "topic": "Learning from examples",
+    "tools": "Any chatbot you like",
+    "hints": [
+      "First have the AI derive a vocabulary list and the grammar rules from the examples, and only then translate.",
+      "The verb comes first, then who does something, then the object. The plural ends in -ti, adjectives follow their noun unchanged."
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Wer hat die Geschenkeliste gelöscht?",
+  "topic": "Quellen kombinieren",
+  "emoji": "🧝",
+  "tools": "Ein Chatbot deiner Wahl",
+  "hints": [
+    "Gib der KI alle vier Artefakte auf einmal und lass sie eine Zeitleiste für Dienstag bauen: Wer war wann wo?",
+    "Wer im Jour fixe saß, beim Zahnarzt war oder die Halle schon wieder verlassen hatte, scheidet aus."
+  ],
+  "answers": ["Emil 14:06", "Emil 14.06", "Emil 14:06 Uhr"],
+  "en": {
+    "title": "Who deleted the present list?",
+    "topic": "Combining sources",
+    "tools": "Any chatbot you like",
+    "hints": [
+      "Give the AI all four artefacts at once and have it build a timeline for Tuesday: who was where, and when?",
+      "Anyone who was in the weekly meeting, at the dentist or had already left the hall is ruled out."
+    ]
+  }
+}

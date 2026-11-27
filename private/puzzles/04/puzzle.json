@@ -1,0 +1,20 @@
+{
+  "title": "Die Botschaft in Paket 44",
+  "topic": "Rohdaten",
+  "emoji": "❄️",
+  "tools": "Ein Chatbot deiner Wahl",
+  "hints": [
+    "Achte genau auf die Paketnummer: 4, 144 und 45 sind nicht 44.",
+    "Die ersten zwei Bytes sind Header, 00 am Ende ist Füllmaterial. Der Rest ist ASCII in Hex-Schreibweise."
+  ],
+  "answers": ["SNOWFLAKE"],
+  "en": {
+    "title": "The message in packet 44",
+    "topic": "Raw data",
+    "tools": "Any chatbot you like",
+    "hints": [
+      "Look closely at the packet number: 4, 144 and 45 are not 44.",
+      "The first two bytes are the header, 00 at the end is padding. The rest is ASCII in hex notation."
+    ]
+  }
+}

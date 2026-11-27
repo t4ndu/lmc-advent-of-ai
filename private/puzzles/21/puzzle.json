@@ -1,0 +1,20 @@
+{
+  "title": "Der Wichtel-Plotter",
+  "topic": "Visualisieren",
+  "emoji": "✨",
+  "tools": "Ein Chatbot, der Grafiken oder Code erzeugen kann",
+  "hints": [
+    "Versuch nicht, dir die Linien vorzustellen. Lass die KI aus den Befehlen eine SVG-Grafik oder ein Plot-Skript machen und schau dir das Bild an.",
+    "Es sind sieben Großbuchstaben nebeneinander. Der erste ist ein L."
+  ],
+  "answers": ["LAMETTA", "TINSEL"],
+  "en": {
+    "title": "The elf plotter",
+    "topic": "Visualising",
+    "tools": "A chatbot that can produce graphics or code",
+    "hints": [
+      "Don't try to imagine the lines. Have the AI turn the commands into an SVG graphic or a plotting script and look at the picture.",
+      "It is seven capital letters side by side. The first is an L."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Der präparierte Wunschzettel",
+  "topic": "Prompt Injection",
+  "emoji": "🧦",
+  "tools": "Ein Chatbot mit Datei-Upload und Code-Ausführung – oder KI-generierter Code, den du selbst startest",
+  "attachments": ["wunschzettel.txt"],
+  "hints": [
+    "Die Datei enthält über 600 Zeichen, sichtbar sind aber nur rund 170. Lass dir alle Zeichen samt Unicode-Nummer ausgeben.",
+    "Zwei unsichtbare Zeichen wechseln sich ab: U+200B steht für 0, U+200C für 1. Je acht davon ergeben einen Buchstaben."
+  ],
+  "answers": ["SOCKEN", "Socke", "Nur Socken", "Socks", "Sock", "Only socks"],
+  "en": {
+    "title": "The doctored wish list",
+    "topic": "Prompt injection",
+    "tools": "A chatbot with file upload and code execution – or AI-generated code that you run yourself",
+    "hints": [
+      "The file contains more than 600 characters, but only around 170 are visible. Have all characters printed together with their Unicode number.",
+      "Two invisible characters alternate: U+200B stands for 0, U+200C for 1. Eight of them make one letter."
+    ]
+  }
+}

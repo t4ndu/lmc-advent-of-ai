@@ -1,0 +1,20 @@
+{
+  "title": "Das große Finale: Santas Tresor",
+  "topic": "Alles auf einmal",
+  "emoji": "🎁",
+  "tools": "Alles, was du im Advent gelernt hast",
+  "hints": [
+    "Löse jeden Zettel einzeln und prüfe das Ergebnis, bevor du weitergehst. Zählen und Dekodieren am besten per Code.",
+    "Zettel 3: Die abgesagte Strecke zählt nicht mit. Zettel 4 ist Base64 und fragt nach den Kerzen auf einem Adventskranz."
+  ],
+  "answers": ["824604", "8 24 60 4"],
+  "en": {
+    "title": "The grand finale: Santa's safe",
+    "topic": "Everything at once",
+    "tools": "Everything you have learned during Advent",
+    "hints": [
+      "Solve each note individually and check the result before moving on. Counting and decoding are best done with code.",
+      "Note 3: the cancelled leg does not count. Note 4 is Base64 and asks for the number of candles on an Advent wreath."
+    ]
+  }
+}

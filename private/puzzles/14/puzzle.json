@@ -1,0 +1,20 @@
+{
+  "title": "Wo klemmt die Wichtelwerkstatt?",
+  "topic": "Prozessanalyse",
+  "emoji": "⏳",
+  "tools": "Ein Chatbot deiner Wahl oder Excel",
+  "hints": [
+    "Rechne für jeden Schritt die Formel aus, statt die Spalten einzeln zu vergleichen.",
+    "Der längste Arbeitsschritt ist nicht der Engpass. Schau auf die Wartezeit."
+  ],
+  "answers": ["6", "Schritt 6", "sechs", "Freigabe", "Freigabe durch den Oberwichtel", "Step 6", "six", "Approval", "Approval by the head elf"],
+  "en": {
+    "title": "Where is the elves' workshop stuck?",
+    "topic": "Process analysis",
+    "tools": "Any chatbot you like, or Excel",
+    "hints": [
+      "Calculate the formula for each step instead of comparing the columns one by one.",
+      "The longest work step is not the bottleneck. Look at the waiting time."
+    ]
+  }
+}

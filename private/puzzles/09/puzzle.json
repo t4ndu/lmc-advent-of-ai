@@ -1,0 +1,21 @@
+{
+  "title": "Diagnose-Sherlock",
+  "topic": "Datenanalyse",
+  "emoji": "🔎",
+  "tools": "Ein Chatbot mit Datei-Upload und Code-Ausführung – oder Excel",
+  "attachments": ["schlitten_diagnose.csv"],
+  "hints": [
+    "Lass die Meldungen je Schlitten nach Zeit sortieren und gezielt nach der Folge der vier Codes suchen. Am sichersten per Skript.",
+    "Drei Schlitten zeigen die Kette nur scheinbar: einmal zu kurz nach dem Start, einmal zu langsam und einmal in falscher Reihenfolge."
+  ],
+  "answers": ["S-04 14:32:10", "S-04 14:32", "S-4 14:32:10", "S-4 14:32"],
+  "en": {
+    "title": "Diagnostics Sherlock",
+    "topic": "Data analysis",
+    "tools": "A chatbot with file upload and code execution – or Excel",
+    "hints": [
+      "Have the messages sorted by time for each sleigh and search specifically for the sequence of the four codes. A script is the safest way.",
+      "Three sleighs only appear to show the chain: once too soon after start-up, once too slowly and once in the wrong order."
+    ]
+  }
+}

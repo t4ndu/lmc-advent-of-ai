@@ -1,0 +1,27 @@
+Lastenheft Schlittensteuerung SLS-24 - Version A (Stand 03.11.)
+Synthetisches Übungsdokument
+
+REQ-001: Das Steuergerät MUSS nach dem Einschalten innerhalb von 10 Sekunden betriebsbereit sein.
+REQ-002: Die Schlittensteuerung MUSS die aktuelle Flughöhe mit einer Auflösung von 1 Meter anzeigen.
+REQ-003: Die Anzeige der Geschwindigkeit MUSS mindestens zweimal pro Sekunde aktualisiert werden.
+REQ-004: Das System SOLL die Außentemperatur im Bereich von -60 °C bis +40 °C erfassen.
+REQ-005: Die Glockenanlage MUSS sich über einen einzelnen Taster stumm schalten lassen.
+REQ-006: Der Geschenkeraum MUSS über eine Füllstandsanzeige in Prozent verfügen.
+REQ-007: Das System MUSS jede Landung mit Zeitstempel und Dachneigung protokollieren.
+REQ-008: Die Navigationseinheit MUSS mindestens 2 Milliarden Zieladressen speichern können.
+REQ-009: Bei Sichtweiten unter 200 Metern MUSS die Nasenleuchte automatisch eingeschaltet werden.
+REQ-010: Die Steuerung SOLL Routenvorschläge innerhalb von 3 Sekunden berechnen.
+REQ-011: Der Rentier-Statusmonitor MUSS die Herzfrequenz jedes Rentiers einzeln darstellen.
+REQ-012: Eine Futterpause MUSS spätestens nach 3 Flugstunden vorgeschlagen werden.
+REQ-013: Das System MUSS Warnmeldungen akustisch und optisch ausgeben.
+REQ-014: Die Kufenheizung DARF nur bei Außentemperaturen unter 0 °C aktiviert werden.
+REQ-015: Alle Bedienelemente MÜSSEN mit Fäustlingen bedienbar sein.
+REQ-016: Die Software MUSS Updates nur im Stillstand installieren.
+REQ-017: Bei Ausfall der Nasenleuchte MUSS der Schlitten innerhalb von 5 Sekunden in den sicheren Schwebezustand wechseln.
+REQ-018: Der Not-Halt MUSS von beiden Sitzplätzen aus erreichbar sein.
+REQ-019: Die maximale Zuladung von 1200 kg DARF NICHT überschritten werden; andernfalls MUSS der Start verhindert werden.
+REQ-020: Das System SOLL den Energieverbrauch pro Flugstunde anzeigen.
+REQ-021: Protokolldaten MÜSSEN mindestens 24 Monate gespeichert werden.
+REQ-022: Die Kommunikation mit der Wichtelwerkstatt MUSS verschlüsselt erfolgen.
+REQ-023: Der Kamin-Abstandssensor MUSS Hindernisse ab einer Entfernung von 15 Metern melden.
+REQ-024: Die Bedienoberfläche SOLL in den Sprachen Deutsch, Englisch und Finnisch verfügbar sein.

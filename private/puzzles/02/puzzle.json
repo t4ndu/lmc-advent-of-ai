@@ -1,0 +1,20 @@
+{
+  "title": "Santas Geheimschrift",
+  "topic": "Kodierungen",
+  "emoji": "🏠",
+  "tools": "Ein Chatbot deiner Wahl",
+  "hints": [
+    "Es sind vier verschiedene, sehr bekannte Verfahren: eine Buchstabenverschiebung, eine Spiegelung und zwei Zeichenkodierungen.",
+    "Zettel 1 ist Caesar (+3), Zettel 2 steht rückwärts, Zettel 3 ist Hex-ASCII, Zettel 4 ist Base64."
+  ],
+  "answers": ["LEBKUCHENHAUS", "Gingerbread house"],
+  "en": {
+    "title": "Santa's secret writing",
+    "topic": "Encodings",
+    "tools": "Any chatbot you like",
+    "hints": [
+      "There are four different, very well-known methods: a letter shift, a mirror image and two character encodings.",
+      "Note 1 is Caesar (+3), note 2 is written backwards, note 3 is hex ASCII, note 4 is Base64."
+    ]
+  }
+}

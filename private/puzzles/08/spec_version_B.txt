@@ -1,0 +1,27 @@
+Requirements specification sleigh control SLS-24 - version B (as of 24 November)
+Synthetic practice document
+
+REQ-001: The control unit MUST be ready for operation within 10 seconds of being switched on.
+REQ-002: The sleigh control MUST display the current altitude with a resolution of 1 metre.
+REQ-003: The speed display MUST be updated at least 2 times per second.
+REQ-004: The system SHOULD record the outside temperature in the range from -60 °C to +40 °C.
+REQ-005: It MUST be possible to mute the bell system with a single push button.
+REQ-006: The present compartment MUST have a fill level indicator in percent.
+REQ-007: The system MUST log every landing with a timestamp and the roof pitch.
+REQ-008: The navigation unit MUST be able to store at least 2 billion destination addresses.
+REQ-009: With visibility below 200 m, the nose light MUST be switched on automatically.
+REQ-010: The control SHOULD calculate route suggestions within 3 seconds.
+REQ-011: The reindeer status monitor MUST show the heart rate of each reindeer individually.
+REQ-012: A feeding break MUST be suggested after 3 flight hours at the latest.
+REQ-013: The system MUST issue warnings both audibly and visually.
+REQ-014: The runner heating MAY only be activated at outside temperatures below 0 °C.
+REQ-015: All controls MUST be operable while wearing mittens.
+REQ-016: The software MUST install updates only at standstill.
+REQ-017: If the nose light fails, the sleigh SHOULD switch to the safe hover state within 5 seconds.
+REQ-018: The emergency-stop MUST be reachable from both seats.
+REQ-019: The maximum payload of 1200 kg MUST NOT be exceeded; otherwise take-off MUST be prevented.
+REQ-020: The system SHOULD display the energy consumption per flight hour.
+REQ-021: Log data MUST be stored for at least two years.
+REQ-022: Communication with the elves' workshop MUST be encrypted.
+REQ-023: The chimney distance sensor MUST report obstacles from a distance of 15 metres.
+REQ-024: The user interface SHOULD be available in German, English and Finnish.

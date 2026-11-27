@@ -1,0 +1,20 @@
+{
+  "title": "Die Rentier-Aufstellung",
+  "topic": "Logik",
+  "emoji": "🦌",
+  "tools": "Ein Chatbot deiner Wahl, am besten ein Modell mit Denkmodus oder Code-Ausführung",
+  "hints": [
+    "Es gibt nur 720 mögliche Reihenfolgen. Lass die KI ein Skript schreiben, das alle durchprobiert.",
+    "Rudolph läuft zwischen Vixen und Blitzen, und Prancer läuft ganz vorn."
+  ],
+  "answers": ["PDCVRB", "Prancer Dasher Comet Vixen Rudolph Blitzen"],
+  "en": {
+    "title": "The reindeer line-up",
+    "topic": "Logic",
+    "tools": "Any chatbot you like, ideally a model with a thinking mode or code execution",
+    "hints": [
+      "There are only 720 possible orders. Have the AI write a script that tries them all.",
+      "Rudolph runs between Vixen and Blitzen, and Prancer runs right at the front."
+    ]
+  }
+}

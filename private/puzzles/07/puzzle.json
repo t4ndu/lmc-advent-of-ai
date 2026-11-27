@@ -1,0 +1,20 @@
+{
+  "title": "Der Halluzinations-Jäger",
+  "topic": "Halluzinationen",
+  "emoji": "🕵️",
+  "tools": "Ein Chatbot deiner Wahl, am besten zwei zum Vergleich",
+  "hints": [
+    "Lass die KI jede Aussage einzeln gegen die Notizen prüfen und die Belegstelle zitieren.",
+    "Zwei Fehler stecken in Zahlen, einer in einem Status."
+  ],
+  "answers": ["379"],
+  "en": {
+    "title": "The hallucination hunter",
+    "topic": "Hallucinations",
+    "tools": "Any chatbot you like, ideally two to compare",
+    "hints": [
+      "Have the AI check each statement individually against the notes and quote the supporting passage.",
+      "Two errors are in numbers, one is in a status."
+    ]
+  }
+}

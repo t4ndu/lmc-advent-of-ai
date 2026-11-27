@@ -1,0 +1,21 @@
+{
+  "title": "Botschaft in der Winternacht",
+  "topic": "Bildforensik",
+  "emoji": "🍬",
+  "tools": "Ein Chatbot mit Code-Ausführung – oder KI-generierter Code, den du selbst startest",
+  "attachments": ["winternacht.png"],
+  "hints": [
+    "Kontrast und Helligkeit helfen hier nicht. Die Botschaft steckt im niederwertigsten Bit (LSB) eines einzelnen Farbkanals.",
+    "Nimm vom Blau-Kanal jedes Pixels nur das letzte Bit (Wert & 1) und stelle es schwarz-weiß dar."
+  ],
+  "answers": ["MARZIPAN"],
+  "en": {
+    "title": "Message in the winter night",
+    "topic": "Image forensics",
+    "tools": "A chatbot with code execution – or AI-generated code that you run yourself",
+    "hints": [
+      "Contrast and brightness won't help here. The message is in the least significant bit (LSB) of a single colour channel.",
+      "Take only the last bit of the blue channel of each pixel (value & 1) and display it in black and white."
+    ]
+  }
+}
